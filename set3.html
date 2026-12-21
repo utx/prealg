@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OC practice quiz, Set 3</title>
+<meta name="claude:search" content="An interactive OC-style thinking skills quiz of 20 multiple-choice logic questions built around four reasoning moves: suppose and check, spotting impossible statements, reading the exact words, and if-then rules that do not run backwards. Puzzles include truth-tellers and liars, labelled boxes, lying trolls, detective clues and careful-reading traps, with diagrams and worked explanations. Each right answer in a full round earns 3 minutes of reward time, up to one hour.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+.nav{color:var(--sunink);font-weight:700;font-size:15px}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181d,#f1f2f4);--mute:light-dark(#5a5f6a,#a5abb6);
+--sun:light-dark(#ffd23f,#3a3110);--sunink:light-dark(#16181d,#ffe27a);
+--blue:light-dark(#2448e0,#7d97ff);--card:light-dark(#f4f5f8,#1c1f24);--line:light-dark(#d9dce3,#343943);
+--ok:light-dark(#0f7a3a,#5fd38d);--okbg:light-dark(#e3f6ea,#14301f);--no:light-dark(#c0262d,#ff7b7f);--nobg:light-dark(#fde6e6,#3a1618);
+--shade:light-dark(#9fb2ff,#3b52b8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--sun);color:var(--sunink)}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding-top:18px;padding-bottom:18px}
+h1{font:600 clamp(26px,5vw,38px)/1.05 Fredoka,Nunito,sans-serif;margin:0}
+.meta{font-weight:700;font-size:15px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:18px 0 6px}
+.bar i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.top{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute);font-weight:700}
+.chip{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;color:var(--blue);margin:18px 0 6px}
+.q{font-size:clamp(19px,2.6vw,22px);font-weight:700;line-height:1.4;margin:6px 0 14px}
+figure{margin:0 0 16px;background:var(--card);border-radius:14px;padding:14px;display:flex;justify-content:center}
+.after{margin:16px 0 0;padding:14px 16px;border-radius:12px;background:var(--card)}
+.after p{margin:0 0 10px}.after p strong{margin-right:6px}
+.routes{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-bottom:12px}
+.rt{margin:0;padding:6px;background:var(--bg);border:2px solid var(--line);border-radius:10px;display:block;transition:opacity .3s}
+.rt svg{width:100%;height:auto;display:block}
+.rt figcaption{text-align:center;font-weight:700;font-size:15px;letter-spacing:1px}.rt figcaption b{color:var(--blue);margin-right:4px}
+.gl{stroke:var(--line);stroke-width:2;fill:none}
+.path{fill:none;stroke:#e0453a;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:150;stroke-dashoffset:0;transition:stroke-dashoffset 1.3s linear}
+.rt.dim{opacity:.3}.rt.on{border-color:var(--blue)}
+@media(prefers-reduced-motion:reduce){.path{transition:none}.rt{transition:none}}
+figure .pics{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}
+figure img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:6px}
+figure svg{width:100%;max-width:420px;height:auto;color:var(--ink)}
+svg text{fill:currentColor;font:700 15px Nunito,sans-serif}
+.ln{stroke:currentColor;stroke-width:2.5;fill:none}
+.sh{fill:var(--shade)}
+.ops{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.ops button{width:100%;min-height:52px;display:flex;align-items:center;gap:14px;text-align:start;font:inherit;font-size:18px;font-weight:600;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:8px 14px;cursor:pointer}
+.ops button:hover:not(:disabled){border-color:var(--blue)}
+.ops button:focus-visible,.btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ops b{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--card);font-size:15px}
+.ops button:disabled{cursor:default}
+.ops .right{border-color:var(--ok);background:var(--okbg)}.ops .right b{background:var(--ok);color:var(--bg)}
+.ops .wrong{border-color:var(--no);background:var(--nobg)}.ops .wrong b{background:var(--no);color:var(--bg)}
+.fb{margin:16px 0 0;padding:14px 16px;border-radius:12px;background:var(--card);border-inline-start:5px solid var(--blue)}
+.fb strong{display:block;font-size:18px;margin-bottom:4px}
+.fb.ok strong{color:var(--ok)}.fb.no strong{color:var(--no)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 40px}
+.btn{min-height:48px;font:700 17px Nunito,sans-serif;border-radius:12px;padding:10px 20px;cursor:pointer;border:2px solid var(--blue);background:var(--blue);color:var(--bg)}
+.btn.alt{background:transparent;color:var(--blue)}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-size:.82em;margin:0 2px}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 3px}
+.big{font:600 clamp(52px,12vw,84px)/1 Fredoka,Nunito,sans-serif;margin:26px 0 4px}
+.tops{display:grid;gap:8px;margin:18px 0}
+.tp{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.tp .t{height:14px;background:var(--line);border-radius:7px;overflow:hidden}.tp .t i{display:block;height:100%;background:var(--blue)}
+.tp span:last-child{text-align:end;color:var(--mute)}
+h2{font:600 24px/1.1 Fredoka,Nunito,sans-serif;margin:28px 0 8px}
+.miss{margin:0;padding-inline-start:20px}.miss li{margin:6px 0}
+.small{font-size:14px;color:var(--mute)}
+.reward{background:var(--sun);color:var(--sunink);border-radius:16px;padding:18px 20px;margin:18px 0}
+.reward strong{display:block;font:600 clamp(30px,7vw,44px)/1.1 Fredoka,Nunito,sans-serif}
+.reward p{margin:6px 0 0;font-weight:600}
+.mins{color:var(--blue)}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+@media(max-width:520px){.tp{grid-template-columns:minmax(0,8em) minmax(0,1fr) 2.6em}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>OC practice · Set 3</h1><div class="meta">Thinking skills · 20 questions · <a class="nav" href="./">All quizzes</a></div></div></header>
+<main class="wrap" id="app"><p>Loading the quiz…</p></main>
+<script>
+{
+const L='ABCDE';
+const fr=s=>s.replace(/\{(\d+)\/(\d+)\}/g,'<span class="fr" aria-label="$1 over $2"><span>$1</span><span>$2</span></span>');
+
+// ---- Set 3 figures ----
+const RED='#d93a32',GRN='#2e9d5b';
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+// speech bubbles: items [[name, words]], laid out in cols
+const bubbles=(items,cols)=>{const lines=items.map(([n,w])=>n+': “'+w+'”');const bw=Math.max(...lines.map(l=>l.length))*8.3+28,bh=48,g=10;const rows=Math.ceil(items.length/cols);
+ const W=cols*bw+(cols-1)*g+8,H=rows*(bh+g)+4;
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(lines.join(' '))}">${lines.map((l,i)=>{const x=4+(i%cols)*(bw+g),y=4+Math.floor(i/cols)*(bh+g);return `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="14" class="ln"/><text x="${x+bw/2}" y="${y+30}" text-anchor="middle" style="font-size:14px">${esc(l)}</text>`}).join('')}</svg>`};
+
+// boxes with labels: [[colour, [line1, line2,...]]]
+const boxesFig=(bx,aria)=>{const w=124,g=14;const W=bx.length*(w+g);return `<svg viewBox="0 0 ${W} 150" role="img" aria-label="${aria}">${bx.map(([c,ls],i)=>{const x=6+i*(w+g);return `<rect x="${x}" y="60" width="${w}" height="80" rx="6" fill="${c}" opacity=".85"/><rect x="${x}" y="4" width="${w}" height="${ls.length*19+12}" rx="6" fill="var(--bg)" class="ln" stroke-width="1.5"/>${ls.map((l,j)=>`<text x="${x+w/2}" y="${22+j*19}" text-anchor="middle" style="font-size:13px">${l}</text>`).join('')}`}).join('')}</svg>`};
+const box3Fig=boxesFig([[RED,['The key is','in here.']],['var(--blue)',['The key is not','in the red box.']],[GRN,['The key is','not in here.']]],'Three boxes. Red label: The key is in here. Blue label: The key is not in the red box. Green label: The key is not in here.');
+
+const arrowFig=(a,b,aria)=>`<svg viewBox="0 0 400 80" role="img" aria-label="${aria}"><rect x="4" y="14" width="150" height="52" rx="12" class="ln"/><text x="79" y="46" text-anchor="middle">${a}</text><line x1="160" y1="40" x2="232" y2="40" class="ln" stroke-width="3"/><polygon points="232,30 248,40 232,50" fill="currentColor"/><rect x="252" y="14" width="144" height="52" rx="12" class="ln"/><text x="324" y="46" text-anchor="middle">${b}</text></svg>`;
+const rainFig=arrowFig('It rains','Match is indoors','A rule shown as an arrow: if it rains, then the match is moved indoors.');
+
+const pencils=(cols,y)=>cols.map((c,i)=>{const x=20+i*22;return `<rect x="${x}" y="${y}" width="14" height="70" fill="${c}"/><polygon points="${x},${y} ${x+14},${y} ${x+7},${y-14}" fill="${c}" opacity=".6"/>`}).join('');
+const pencilFig=`<svg viewBox="0 0 300 130" role="img" aria-label="A box holding 5 red, 4 blue and 3 green pencils."><rect x="8" y="40" width="284" height="80" rx="8" class="ln"/>${pencils([...Array(5).fill(RED),...Array(4).fill('var(--blue)'),...Array(3).fill(GRN)],46)}<text x="150" y="20" text-anchor="middle">5 red · 4 blue · 3 green</text></svg>`;
+
+const sock=(x,c)=>`<path d="M${x} 30 h18 v42 h14 a8 8 0 0 1 0 16 h-24 a8 8 0 0 1 -8 -8 z" fill="${c}" stroke="currentColor" stroke-width="1.5"/>`;
+const sockFig=`<svg viewBox="0 0 400 130" role="img" aria-label="A drawer with 6 black socks, 4 white socks and 2 grey socks."><rect x="4" y="20" width="392" height="80" rx="8" class="ln"/>${[...Array(6).fill('#222'),...Array(4).fill('#fff'),...Array(2).fill('#999')].map((c,i)=>sock(14+i*31,c)).join('')}<text x="200" y="124" text-anchor="middle">6 black · 4 white · 2 grey</text></svg>`;
+
+const factFig=(facts,aria)=>`<svg viewBox="0 0 400 ${facts.length*44+4}" role="img" aria-label="${aria}">${facts.map((f,i)=>`<rect x="4" y="${4+i*44}" width="392" height="36" rx="8" class="ln" stroke-width="1.5"/><text x="18" y="${28+i*44}" style="font-size:14px">${i+1}. ${f}</text>`).join('')}</svg>`;
+const cluesFig=factFig(['At least one of the four took the cake.','If Ana took it, Bo helped her.','Bo never does anything alone.','Cy was in hospital all day.','Di only ever works with Cy.'],'Five clues. At least one of the four took the cake. If Ana took it, Bo helped her. Bo never does anything alone. Cy was in hospital all day. Di only ever works with Cy.');
+
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const weekFig=(lies,aria)=>`<svg viewBox="0 0 364 70" role="img" aria-label="${aria}">${DAYS.map((d,i)=>{const l=lies.includes(i);return `<rect x="${4+i*51}" y="6" width="46" height="56" rx="6" ${l?`fill="${RED}" opacity=".85"`:'class="sh"'}/><text x="${27+i*51}" y="30" text-anchor="middle" ${l?'style="fill:#fff"':''}>${d}</text><text x="${27+i*51}" y="50" text-anchor="middle" style="font-size:12px${l?';fill:#fff':''}">${l?'lies':'truth'}</text>`}).join('')}</svg>`;
+
+// ---- Set 3 questions: correct answer is always o[0]; options are shuffled on screen ----
+const SC='Suppose and check',IM='Impossible statements',RD='Read the exact words',IF='If-then rules';
+const ISL='On Fib Island, every person is either a Truther, who always tells the truth, or a Fibber, who always lies.';
+const Q=[
+{t:RD,q:'Mia is standing in a line. She is 4th from the front and 4th from the back. How many people are in the line?',o:['7','8','6','9','4'],e:'Read the exact words: there are 3 people in front of Mia and 3 behind her. 3 + 1 + 3 = 7. (8 counts Mia twice, once from each end.)'},
+{t:IF,q:'Rule: “If it rains, the match is moved indoors.” On Saturday the match was played outside. Which must be true?',f:rainFig,o:['It did not rain on Saturday.','It rained on Saturday.','It was sunny on Saturday.','The match was cancelled.','You can’t tell anything about the weather.'],e:'If-then rules: rain always sends the match indoors. The match stayed outside, so it cannot have rained. (It may have been cloudy rather than sunny, so “sunny” goes too far.)'},
+{t:IM,q:ISL+' Which of these could nobody on the island ever say?',o:['“I am a Fibber.”','“I am a Truther.”','“My friend is a Fibber.”','“Today is Monday.”','“I like apples.”'],e:'Impossible statements: a Truther can’t say “I am a Fibber”, because it would be a lie. A Fibber can’t say it either, because it would be true. Everyone on the island can say the other sentences, depending on the facts.'},
+{t:SC,q:'A key is in one of these three boxes. Exactly one of the three labels is true. Which box holds the key?',f:box3Fig,o:['Green','Red','Blue','You can’t tell','None of them'],e:'Suppose and check each box. Key in red: the red and green labels are both true. Two true, so no. Key in blue: red false, blue true, green true. Two true, so no. Key in green: red false, blue true, green false. Exactly one true, so the key is in the green box.'},
+{t:RD,q:'In the dark, you take pencils from this box without looking. How many must you take to be sure of getting two pencils of the same colour?',f:pencilFig,o:['4','3','6','10','13'],e:'Read the exact words: “two of the same colour”. With bad luck your first 3 pencils are red, blue and green. The 4th must match one of them. (10 answers a different question: being sure of one of each colour.)'},
+{t:IF,q:'Ava says: “Everyone in the choir can sing. Lucy can sing, so Lucy is in the choir.” Ben says: “Everyone in the choir can sing. Max can’t sing, so Max is not in the choir.” Whose reasoning is correct?',o:['Ben only','Ava only','Both Ava and Ben','Neither Ava nor Ben'],e:'If-then rules: “in the choir → can sing” does not run backwards. Lucy might sing without being in the choir, so Ava is wrong. Max can’t sing, and every choir member can, so Max cannot be in it. Ben is right.'},
+{t:IM,q:ISL+' Ann mumbles something nobody hears. Bea says, “Ann said she is a Fibber.” Cal says, “Bea is lying.” What are Bea and Cal?',f:bubbles([['Bea','Ann said she is a Fibber.'],['Cal','Bea is lying.']],1),o:['Bea is a Fibber, Cal is a Truther','Bea is a Truther, Cal is a Fibber','Both are Truthers','Both are Fibbers','You can’t tell'],e:'Impossible statements: nobody on the island can say “I am a Fibber”, so Ann never said it. Bea’s report is false, so Bea is a Fibber. Cal says Bea is lying, which is true, so Cal is a Truther. (We still can’t tell what Ann is.)'},
+{t:SC,q:'One of these four children broke the vase. Only one of them is telling the truth. Who broke the vase?',f:bubbles([['Kai','Leo did it.'],['Leo','Kai is lying.'],['Mel','I didn’t do it.'],['Nia','Kai did it.']],2),o:['Mel','Kai','Leo','Nia','You can’t tell'],e:'Suppose and check each child. If Kai did it, Leo and Mel are both truthful: two, so no. If Leo did it, Kai and Mel are truthful: two, so no. If Nia did it, Leo and Mel are truthful: two, so no. If Mel did it, only Leo is truthful. Exactly one, so Mel broke the vase.'},
+{t:RD,q:'A drawer holds the socks shown. In the dark, how many socks must you take out to be sure of getting a grey sock?',f:sockFig,o:['11','3','10','12','7'],e:'Read the exact words: “sure of a grey sock”. With the worst luck you take all 6 black and all 4 white first, which is 10 socks. The next one must be grey, so 11.'},
+{t:IF,q:'Everyone in Ms Lee’s class went on the excursion. Tom went on the excursion. Which must be true?',o:['Tom might or might not be in Ms Lee’s class.','Tom is in Ms Lee’s class.','Tom is not in Ms Lee’s class.','Only Ms Lee’s class went on the excursion.','Tom is the only one who went.'],e:'If-then rules: “in Ms Lee’s class → went on the excursion” does not run backwards. Other classes may have gone too, so going on the excursion does not prove Tom is in her class.'},
+{t:SC,q:'Read the five clues. Who must have taken the cake?',f:cluesFig,o:['Ana and Bo','Ana only','Bo only','Bo and Di','Ana, Bo and Di'],e:'Suppose and check. Cy was in hospital, so Cy is out, and Di only works with Cy, so Di is out too. That leaves Ana and Bo. Bo never works alone, so if Bo took it, Ana did too. If Ana took it, Bo helped. Either way, both Ana and Bo took it.'},
+{t:IM,q:ISL+' Which of these sentences could a Fibber say?',o:['“I am a Truther.”','“I am a Fibber.”','“2 + 2 = 4.”','“Fibbers always lie.”','“Today I am telling lies.”'],e:'Impossible statements: a Fibber can only say false things. “I am a Truther” is false for a Fibber, so a Fibber can say it. The other four sentences are all true when a Fibber says them, so a Fibber can’t.'},
+{t:RD,q:'Dan’s dad has only one son. That son has a daughter called Mia. Who is Mia to Dan?',o:['His daughter','His niece','His sister','His granddaughter','His cousin'],e:'Read the exact words: Dan’s dad has only one son, and that son must be Dan himself. So Mia is Dan’s daughter. (Niece would need Dan to have a brother.)'},
+{t:IF,q:'Rule: “If a shape is a square, it has four sides.” Jess draws a shape with four sides. Which must be true?',o:['It might be a square, or it might not.','It must be a square.','It can’t be a square.','It must have four equal sides.','It must be a rectangle.'],e:'If-then rules: “square → four sides” does not run backwards. Rectangles, kites and many other shapes also have four sides, so Jess’s shape might not be a square.'},
+{t:SC,q:ISL+' Amy says, “Ben is a Fibber.” Ben says, “Amy and I are both Truthers.” What are Amy and Ben?',f:bubbles([['Amy','Ben is a Fibber.'],['Ben','Amy and I are both Truthers.']],1),o:['Amy is a Truther, Ben is a Fibber','Amy is a Fibber, Ben is a Truther','Both are Truthers','Both are Fibbers','You can’t tell'],e:'Suppose and check. If Ben were a Truther, they’d both be Truthers, but then Amy’s words “Ben is a Fibber” would be a lie. That can’t happen, so Ben is a Fibber. Then Amy told the truth, so Amy is a Truther.'},
+{t:IM,q:'A troll lies on Mondays and tells the truth on every other day. On which of these days could the troll NOT say, “Yesterday I told the truth”?',f:weekFig([0],'A week: the troll lies on Monday and tells the truth from Tuesday to Sunday.'),o:['Monday','Wednesday','Thursday','Saturday','Sunday'],e:'Impossible statements: on Monday the troll lies, so his sentence must be false. But yesterday was Sunday, when he told the truth, so the sentence would be true. He can’t say it on Monday. On the other listed days, yesterday was a truth day and today he tells the truth, so the sentence works.'},
+{t:RD,q:'A bag has 10 marbles. At least 7 of them are red. At least 5 of them are big. Which must be true?',o:['At least 2 marbles are both red and big.','Exactly 2 marbles are both red and big.','At most 2 marbles are both red and big.','Every red marble is big.','No marble is both red and big.'],e:'Read the exact words: “at least”. Even if the red and big marbles overlap as little as possible, 7 red + 5 big = 12, which is 2 more than the 10 marbles. So at least 2 must be both. (There could be more, so “exactly” and “at most” are wrong.)'},
+{t:IF,q:'Coach says: “If it rains, training is cancelled.” Last Tuesday, Coach’s rule turned out to be wrong. What happened last Tuesday?',o:['It rained, but training went ahead.','It rained and training was cancelled.','It didn’t rain, but training was cancelled.','It didn’t rain and training went ahead.','You can’t tell.'],e:'If-then rules: the only way “if rain, then cancelled” can be wrong is if it rained and training was NOT cancelled. If it didn’t rain, the rule says nothing, so it can’t be broken.'},
+{t:SC,q:'A troll lies on Mondays and Wednesdays and tells the truth on the other days. One day he says, “I lied yesterday,” and also, “I will tell the truth tomorrow.” What day is it?',f:weekFig([0,2],'A week: the troll lies on Monday and Wednesday and tells the truth on the other days.'),o:['Thursday','Tuesday','Wednesday','Monday','Friday'],e:'Suppose and check each day. On a truth day, yesterday must be a lie day and tomorrow a truth day: Tuesday fails (Wednesday is a lie day), and Thursday works (Wednesday lie, Friday truth). On a lie day, both sentences must be false: on Monday “I lied yesterday” is false but “truth tomorrow” is true; on Wednesday “I lied yesterday” is false but “truth tomorrow” is true. So it is Thursday.'},
+{t:IM,q:'On Pick Island, one person always tells the truth, one always lies, and one is a Joker who says anything. Ann says, “Bo is the liar.” Bo says, “I am the Joker.” Cal says, “Bo tells the truth.” Who is the Joker?',f:bubbles([['Ann','Bo is the liar.'],['Bo','I am the Joker.'],['Cal','Bo tells the truth.']],1),o:['Cal','Ann','Bo','You can’t tell','There is no Joker'],e:'Impossible statements: the truth-teller can’t say “I am the Joker”, so Bo is not the truth-teller, and Cal’s words “Bo tells the truth” are false. So Cal is not the truth-teller, which leaves Ann. Ann is truthful, so Bo is the liar, and Cal is the Joker.'}
+];
+
+const app=document.getElementById('app');
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+// Fortnite time: 3 minutes per right answer in a full 20-question round (20 × 3 = 60). Retrying missed questions earns no extra minutes.
+const PER=3,fmt=m=>m>=60?'1 hour':m+' minute'+(m===1?'':'s');
+const fresh=(list,earned)=>({order:list,i:0,picks:{},sh:Object.fromEntries(list.map(k=>[k,Q[k].fix||shuf(Q[k].o.map((_,i)=>i))])),done:false,round:list.length===Q.length?'all':'missed',earned:earned||0});
+let S;
+
+function score(){return S.order.filter(k=>S.picks[k]===0).length}
+function mins(){return S.round==='all'?Math.min(60,score()*PER):(S.earned||0)}
+
+function show(){
+ if(S.done)return end();
+ const k=S.order[S.i],q=Q[k],p=S.picks[k],answered=p!==undefined;
+ const n=S.order.length,ans=Object.keys(S.picks).length;
+ app.innerHTML=`<div class="bar" aria-hidden="true"><i style="width:${ans/n*100}%"></i></div>
+ <div class="top"><span>Question ${S.i+1} of ${n}${S.round==='missed'?' (missed questions)':''}</span><span>Score ${score()} / ${ans} · <span class="mins">${S.round==='all'?'Fortnite time '+fmt(mins()):'Practice round'}</span></span></div>
+ <span class="chip">${q.t}</span>
+ <p class="q">${fr(q.q)}</p>
+ ${q.f?`<figure>${q.f}</figure>`:''}
+ <ul class="ops">${S.sh[k].map((oi,j)=>{let c='';if(answered){if(oi===0)c='right';else if(oi===p)c='wrong'}
+   return `<li><button data-o="${oi}" class="${c}" ${answered?'disabled':''}><b>${L[j]}</b><span>${fr(q.o[oi])}</span></button></li>`}).join('')}</ul>
+ ${answered?`<div class="fb ${p===0?'ok':'no'}" role="status"><strong>${p===0?(S.round==='all'?'Correct! +'+PER+' minutes of Fortnite time.':'Correct!'):'Not quite. The answer is '+fr(q.o[0])+'.'}</strong>${fr(q.e)}</div>${q.after?q.after():''}`:''}
+ <div class="row">${answered?`<button class="btn" id="next">${S.i+1<n?'Next question':'See my score'}</button>`:''}${S.i>0?'<button class="btn alt" id="back">Back</button>':''}</div>`;
+ save();
+ if(answered)document.getElementById('next')?.focus({preventScroll:true});
+}
+
+function end(){
+ const n=S.order.length,s=score(),miss=S.order.filter(k=>S.picks[k]!==0);
+ const tops=[...new Set(S.order.map(k=>Q[k].t))].map(t=>{const ks=S.order.filter(k=>Q[k].t===t);return{t,c:ks.filter(k=>S.picks[k]===0).length,n:ks.length}});
+ const msg=s===n?'Perfect score!':s>=n*0.8?'Great work.':s>=n*0.5?'Good effort. Have another go at the ones you missed.':'Keep practising. The explanations show the method for each one.';
+ const m=mins();
+ app.innerHTML=`<p class="big">${s} / ${n}</p><p class="q">${msg}</p>
+ <div class="reward" role="status">${S.round==='all'?`<strong>${m?'You earned '+fmt(m)+' of Fortnite time':'No Fortnite time this round'}</strong><p>${PER} minutes for each right answer, up to 1 hour for all 20.</p>`:`<strong>Fortnite time: ${fmt(m)}</strong><p>That is from your full round. Retrying missed questions is for practice and earns no extra minutes.</p>`}</div>
+ <h2>By topic</h2><div class="tops">${tops.map(x=>`<div class="tp"><span>${x.t}</span><span class="t"><i style="width:${x.c/x.n*100}%"></i></span><span>${x.c}/${x.n}</span></div>`).join('')}</div>
+ ${miss.length?`<h2>Missed</h2><ol class="miss">${miss.map(k=>`<li>${fr(Q[k].q)} <span class="small">Answer: ${fr(Q[k].o[0])}</span></li>`).join('')}</ol>`:''}
+ <div class="row">${miss.length?'<button class="btn" id="rm">Retry missed questions</button>':''}<button class="btn ${miss.length?'alt':''}" id="ra">Start again</button></div>`;
+ save();
+}
+
+app.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.o!==undefined&&!S.done){const k=S.order[S.i];if(S.picks[k]===undefined){S.picks[k]=+b.dataset.o;show()}return}
+ if(b.id==='next'){if(S.i+1<S.order.length)S.i++;else S.done=true;show();scrollTo({top:0})}
+ else if(b.id==='back'){S.i--;show()}
+ else if(b.id==='trace')trace();
+ else if(b.id==='rm'){S=fresh(S.order.filter(k=>S.picks[k]!==0),mins());show();scrollTo({top:0})}
+ else if(b.id==='ra'){S=fresh(Q.map((_,i)=>i));show();scrollTo({top:0})}
+});
+
+addEventListener('keydown',e=>{
+ if(S.done||e.metaKey||e.ctrlKey||e.altKey)return;
+ const k=S.order[S.i];const key=e.key.toUpperCase();
+ let j=L.indexOf(key);if(j<0&&/^[1-5]$/.test(key))j=+key-1;
+ if(j>=0&&j<S.sh[k].length&&S.picks[k]===undefined){S.picks[k]=S.sh[k][j];show()}
+});
+
+let tt=null;
+function trace(){
+ const cards=[...app.querySelectorAll('.rt')];if(!cards.length)return;
+ clearTimeout(tt);cards.forEach(c=>c.classList.add('dim'));let i=0;
+ const step=()=>{if(!document.body.contains(cards[0]))return;cards.forEach(c=>c.classList.remove('on'));
+  if(i>=cards.length){cards.forEach(c=>c.classList.remove('dim'));return}
+  const c=cards[i];c.classList.remove('dim');c.classList.add('on');
+  const p=c.querySelector('.path');p.style.transition='none';p.style.strokeDashoffset='150';p.getBoundingClientRect();p.style.transition='';p.style.strokeDashoffset='0';
+  c.scrollIntoView?.({block:'nearest',behavior:'smooth'});i++;tt=setTimeout(step,1700)};
+ step();
+}
+function save(){}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>S);
+const start=d=>{S=d&&Array.isArray(d.order)&&d.order.length?d:fresh(Q.map((_,i)=>i));show()};
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+}
+</script>
+</body>
+</html>
