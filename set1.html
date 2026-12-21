@@ -84,10 +84,10 @@ const cir=(x,y)=>`<circle cx="${x+13}" cy="${y+12}" r="12" class="sh"/><circle c
 const sq=(x,y)=>`<rect x="${x}" y="${y}" width="24" height="24" class="sh"/><rect x="${x}" y="${y}" width="24" height="24" class="ln"/>`;
 const shapeFig=`<svg viewBox="0 0 300 120" role="img" aria-label="Scale A: two triangles balance three circles. Scale B: one circle balances two squares."><text x="0" y="30">A</text>${tri(30,10)+tri(64,10)}<text x="118" y="31" text-anchor="middle">balances</text>${cir(160,10)+cir(192,10)+cir(224,10)}<text x="0" y="90">B</text>${cir(30,70)}<text x="118" y="91" text-anchor="middle">balances</text>${sq(160,70)+sq(192,70)}</svg>`;
 
-const matchFig=(()=>{let s='',x=14,y=20,u=40;const seg=(x1,y1,x2,y2)=>{const h=x1===x2?[x1,y1+4]:[x1+4,y1];s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="ln" stroke-linecap="round"/><circle cx="${h[0]}" cy="${h[1]}" r="3.5" fill="var(--no)"/>`};
+const matchFig=(()=>{let s='',x=40,y=20,u=40;const seg=(x1,y1,x2,y2)=>{const h=x1===x2?[x1,y1+4]:[x1+4,y1];s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="ln" stroke-linecap="round"/><circle cx="${h[0]}" cy="${h[1]}" r="3.5" fill="var(--no)"/>`};
  const counts=[4,7,10];
  [1,2,3].forEach((n,k)=>{for(let i=0;i<n;i++){seg(x+i*u+3,y,x+(i+1)*u-3,y);seg(x+i*u+3,y+u,x+(i+1)*u-3,y+u)}for(let i=0;i<=n;i++)seg(x+i*u,y+3,x+i*u,y+u-3);s+=`<text x="${x+n*u/2}" y="${y+u+28}" text-anchor="middle">${counts[k]} matches</text>`;x+=n*u+36});
- return `<svg viewBox="0 0 ${x-22} 100" role="img" aria-label="Matchstick squares in a row: 1 square uses 4 matches, 2 squares use 7 matches, 3 squares use 10 matches.">${s}</svg>`})();
+ return `<svg viewBox="0 0 ${x-10} 100" role="img" aria-label="Matchstick squares in a row: 1 square uses 4 matches, 2 squares use 7 matches, 3 squares use 10 matches.">${s}</svg>`})();
 
 const lFig=`<svg viewBox="0 0 290 200" role="img" aria-label="An L-shaped figure: an 8 by 6 rectangle with a corner cut from the top right. Marked sides: top edge 5 centimetres, the step down 2 centimetres, bottom 8 centimetres, left side 6 centimetres. All corners are right angles."><polygon points="50,20 175,20 175,70 250,70 250,170 50,170" class="sh" opacity=".45"/><polygon points="50,20 175,20 175,70 250,70 250,170 50,170" class="ln"/><text x="112" y="14" text-anchor="middle">5 cm</text><text x="182" y="50">2 cm</text><text x="150" y="192" text-anchor="middle">8 cm</text><text x="42" y="100" text-anchor="end">6 cm</text></svg>`;
 
