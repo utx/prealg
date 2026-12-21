@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prealgebra practice quiz, Set 2</title>
+<meta name="claude:search" content="An interactive OC-style practice quiz of 20 multiple-choice questions: 17 harder prealgebra questions and 3 logic puzzles about truth-tellers, liars and detective clues. Each answer shows a worked explanation, and each right answer in a full round earns 3 minutes of reward time, up to one hour. Many questions have diagrams such as balance scales, number pyramids, grids and patterns.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+.nav{color:var(--sunink);font-weight:700;font-size:15px}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181d,#f1f2f4);--mute:light-dark(#5a5f6a,#a5abb6);
+--sun:light-dark(#ffd23f,#3a3110);--sunink:light-dark(#16181d,#ffe27a);
+--blue:light-dark(#2448e0,#7d97ff);--card:light-dark(#f4f5f8,#1c1f24);--line:light-dark(#d9dce3,#343943);
+--ok:light-dark(#0f7a3a,#5fd38d);--okbg:light-dark(#e3f6ea,#14301f);--no:light-dark(#c0262d,#ff7b7f);--nobg:light-dark(#fde6e6,#3a1618);
+--shade:light-dark(#9fb2ff,#3b52b8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--sun);color:var(--sunink)}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding-top:18px;padding-bottom:18px}
+h1{font:600 clamp(26px,5vw,38px)/1.05 Fredoka,Nunito,sans-serif;margin:0}
+.meta{font-weight:700;font-size:15px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:18px 0 6px}
+.bar i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.top{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute);font-weight:700}
+.chip{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;color:var(--blue);margin:18px 0 6px}
+.q{font-size:clamp(19px,2.6vw,22px);font-weight:700;line-height:1.4;margin:6px 0 14px}
+figure{margin:0 0 16px;background:var(--card);border-radius:14px;padding:14px;display:flex;justify-content:center}
+figure svg{width:100%;max-width:420px;height:auto;color:var(--ink)}
+svg text{fill:currentColor;font:700 15px Nunito,sans-serif}
+.ln{stroke:currentColor;stroke-width:2.5;fill:none}
+.sh{fill:var(--shade)}
+.ops{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.ops button{width:100%;min-height:52px;display:flex;align-items:center;gap:14px;text-align:start;font:inherit;font-size:18px;font-weight:600;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:8px 14px;cursor:pointer}
+.ops button:hover:not(:disabled){border-color:var(--blue)}
+.ops button:focus-visible,.btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ops b{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--card);font-size:15px}
+.ops button:disabled{cursor:default}
+.ops .right{border-color:var(--ok);background:var(--okbg)}.ops .right b{background:var(--ok);color:var(--bg)}
+.ops .wrong{border-color:var(--no);background:var(--nobg)}.ops .wrong b{background:var(--no);color:var(--bg)}
+.fb{margin:16px 0 0;padding:14px 16px;border-radius:12px;background:var(--card);border-inline-start:5px solid var(--blue)}
+.fb strong{display:block;font-size:18px;margin-bottom:4px}
+.fb.ok strong{color:var(--ok)}.fb.no strong{color:var(--no)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 40px}
+.btn{min-height:48px;font:700 17px Nunito,sans-serif;border-radius:12px;padding:10px 20px;cursor:pointer;border:2px solid var(--blue);background:var(--blue);color:var(--bg)}
+.btn.alt{background:transparent;color:var(--blue)}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-size:.82em;margin:0 2px}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 3px}
+.big{font:600 clamp(52px,12vw,84px)/1 Fredoka,Nunito,sans-serif;margin:26px 0 4px}
+.tops{display:grid;gap:8px;margin:18px 0}
+.tp{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.tp .t{height:14px;background:var(--line);border-radius:7px;overflow:hidden}.tp .t i{display:block;height:100%;background:var(--blue)}
+.tp span:last-child{text-align:end;color:var(--mute)}
+h2{font:600 24px/1.1 Fredoka,Nunito,sans-serif;margin:28px 0 8px}
+.miss{margin:0;padding-inline-start:20px}.miss li{margin:6px 0}
+.small{font-size:14px;color:var(--mute)}
+.reward{background:var(--sun);color:var(--sunink);border-radius:16px;padding:18px 20px;margin:18px 0}
+.reward strong{display:block;font:600 clamp(30px,7vw,44px)/1.1 Fredoka,Nunito,sans-serif}
+.reward p{margin:6px 0 0;font-weight:600}
+.mins{color:var(--blue)}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+@media(max-width:520px){.tp{grid-template-columns:minmax(0,8em) minmax(0,1fr) 2.6em}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>Prealgebra practice · Set 2</h1><div class="meta">Harder maths plus 3 logic puzzles · 20 questions · <a class="nav" href="./">All quizzes</a></div></div></header>
+<main class="wrap" id="app"><p>Loading the quiz…</p></main>
+<script>
+{
+const L='ABCDE';
+const fr=s=>s.replace(/\{(\d+)\/(\d+)\}/g,'<span class="fr" aria-label="$1 over $2"><span>$1</span><span>$2</span></span>');
+
+// ---- Set 2 figures ----
+const grid=(cols,rows,s,x0,y0)=>{let o='';for(let i=0;i<=cols;i++)o+=`<line x1="${x0+i*s}" y1="${y0}" x2="${x0+i*s}" y2="${y0+rows*s}" class="ln" stroke-width="1.5"/>`;for(let j=0;j<=rows;j++)o+=`<line x1="${x0}" y1="${y0+j*s}" x2="${x0+cols*s}" y2="${y0+j*s}" class="ln" stroke-width="1.5"/>`;return o};
+
+const tilesFig=`<svg viewBox="0 0 230 110" role="img" aria-label="36 square tiles arranged as a rectangle 9 tiles long and 4 tiles tall."><rect x="7" y="7" width="216" height="96" class="sh"/>${grid(9,4,24,7,7)}</svg>`;
+
+const fgCells=[[0,0],[1,0],[3,1],[0,2],[2,2]];
+const fgFig=`<svg viewBox="0 0 210 160" role="img" aria-label="A rectangle split into 12 equal squares in 3 rows of 4. Five squares are fully shaded. Two more squares each have half shaded, cut along a diagonal.">${fgCells.map(([c,r])=>`<rect x="${5+c*50}" y="${5+r*50}" width="50" height="50" class="sh"/>`).join('')}<polygon points="105,5 105,55 155,55" class="sh"/><polygon points="55,55 105,55 105,105" class="sh"/><line x1="105" y1="5" x2="155" y2="55" class="ln" stroke-width="1.5"/><line x1="55" y1="55" x2="105" y2="105" class="ln" stroke-width="1.5"/>${grid(4,3,50,5,5)}</svg>`;
+
+const beadFig=(()=>{const p='RRBBBRRBBB';let s=`<line x1="10" y1="40" x2="${20+p.length*32}" y2="40" class="ln" stroke-width="2"/>`;[...p].forEach((c,i)=>{const x=26+i*32;s+=`<circle cx="${x}" cy="40" r="13" fill="${c==='R'?'#d93a32':'var(--blue)'}"/><text x="${x}" y="45" text-anchor="middle" fill="#fff" style="fill:#fff;font-size:13px">${c}</text>`});return `<svg viewBox="0 0 ${30+p.length*32} 80" role="img" aria-label="The start of the necklace: red, red, blue, blue, blue, then the pattern repeats: red, red, blue, blue, blue."><g>${s}</g><text x="${22+p.length*32}" y="45">…</text></svg>`})();
+
+const pan=(x,y,items)=>items.map((it,i)=>{const ix=x+i*32;return it==='c'?`<circle cx="${ix+13}" cy="${y-13}" r="12" class="sh"/><circle cx="${ix+13}" cy="${y-13}" r="12" class="ln"/>`:it==='s'?`<rect x="${ix}" y="${y-26}" width="26" height="26" class="sh"/><rect x="${ix}" y="${y-26}" width="26" height="26" class="ln"/>`:`<polygon points="${ix},${y} ${ix+56},${y} ${ix+48},${y-32} ${ix+8},${y-32}" class="ln"/><text x="${ix+28}" y="${y-10}" text-anchor="middle">${it}</text>`}).join('');
+const scale=(y,label,L,R)=>`<text x="0" y="${y-40}">${label}</text><polygon points="166,${y+60} 194,${y+60} 180,${y+6}" class="ln"/><rect x="40" y="${y}" width="280" height="6" rx="3" fill="currentColor"/>${pan(50,y,L)}${pan(210,y,R)}`;
+const bal2Fig=`<svg viewBox="0 0 360 260" role="img" aria-label="Two level balances. Scale A: two circles and one square on the left, a 10 kilogram weight on the right. Scale B: one circle and one square on the left, a 7 kilogram weight on the right.">${scale(70,'A',['c','c','s'],['10 kg'])}${scale(195,'B',['c','s'],['7 kg'])}</svg>`;
+
+const box=(x,y,t)=>`<rect x="${x}" y="${y}" width="70" height="40" rx="4" class="ln"/><text x="${x+35}" y="${y+26}" text-anchor="middle">${t}</text>`;
+const pyrFig=`<svg viewBox="0 0 250 150" role="img" aria-label="A number pyramid. Bottom row: 5, a missing number, 4. Middle row: two empty boxes. Top box: 23. Each box is the sum of the two boxes below it.">${box(90,5,'23')+box(55,55,'')+box(125,55,'')+box(20,105,'5')+box(90,105,'?')+box(160,105,'4')}</svg>`;
+
+const borderFig=(()=>{let s='',x=10;const s0=14;[3,4,5].forEach(n=>{for(let r=0;r<n;r++)for(let c=0;c<n;c++){const b=r===0||c===0||r===n-1||c===n-1;s+=`<rect x="${x+c*s0}" y="${10+r*s0}" width="${s0}" height="${s0}" ${b?'class="sh"':'fill="none"'} stroke="currentColor" stroke-width="1.2"/>`}s+=`<text x="${x+n*s0/2}" y="108" text-anchor="middle">${4*n-4} tiles</text>`;x+=n*s0+34});return `<svg viewBox="0 0 ${x-14} 118" role="img" aria-label="Square patterns with a shaded border. A 3 by 3 square has 8 border tiles, a 4 by 4 square has 12, and a 5 by 5 square has 16.">${s}</svg>`})();
+
+const shp=(k,x)=>k==='t'?`<polygon points="${x},38 ${x+26},38 ${x+13},14" class="sh"/><polygon points="${x},38 ${x+26},38 ${x+13},14" class="ln"/>`:k==='c'?`<circle cx="${x+13}" cy="26" r="12" class="sh"/><circle cx="${x+13}" cy="26" r="12" class="ln"/>`:`<rect x="${x+1}" y="14" width="24" height="24" class="sh"/><rect x="${x+1}" y="14" width="24" height="24" class="ln"/>`;
+const rowFig=`<svg viewBox="0 0 330 52" role="img" aria-label="A repeating row of shapes: triangle, circle, square, square, triangle, circle, square, square, and so on.">${[...'tcsstcss'].map((k,i)=>shp(k,8+i*36)).join('')}<text x="300" y="32">…</text></svg>`;
+
+const stairFig=`<svg viewBox="0 0 250 200" role="img" aria-label="A staircase shape with three steps. Its full width along the bottom is 9 metres and its full height on the left is 6 metres. All corners are right angles."><polygon points="50,170 50,20 110,20 110,70 170,70 170,120 230,120 230,170" class="sh" opacity=".45"/><polygon points="50,170 50,20 110,20 110,70 170,70 170,120 230,120 230,170" class="ln"/><text x="140" y="192" text-anchor="middle">9 m</text><text x="42" y="100" text-anchor="end">6 m</text></svg>`;
+
+const pathFig=`<svg viewBox="0 0 300 200" role="img" aria-label="A rectangular garden 10 metres long and 6 metres wide. A shaded path 1 metre wide runs around the inside edge."><rect x="25" y="30" width="250" height="150" class="sh"/><rect x="50" y="55" width="200" height="100" fill="var(--card)" class="ln"/><rect x="25" y="30" width="250" height="150" class="ln"/><text x="150" y="22" text-anchor="middle">10 m</text><text x="18" y="110" text-anchor="end">6 m</text><text x="150" y="110" text-anchor="middle">lawn</text><text x="262" y="48" text-anchor="end" style="font-size:13px">1 m path</text></svg>`;
+
+const routeFig=`<svg viewBox="0 0 240 170" role="img" aria-label="A grid of roads 3 blocks wide and 2 blocks tall. Point A is at the bottom-left corner and point B is at the top-right corner.">${grid(3,2,60,30,25)}<circle cx="30" cy="145" r="7" fill="var(--blue)"/><text x="14" y="164">A</text><circle cx="210" cy="25" r="7" fill="var(--blue)"/><text x="218" y="20">B</text></svg>`;
+
+const bub=(x,y,t)=>`<rect x="${x}" y="${y}" width="172" height="54" rx="14" class="ln"/><text x="${x+86}" y="${y+33}" text-anchor="middle">${t}</text>`;
+const bubFig=`<svg viewBox="0 0 360 130" role="img" aria-label="Four speech bubbles. Ann: Ben ate it. Ben: Dev ate it. Cal: I didn't eat it. Dev: Ben is lying.">${bub(4,4,'Ann: “Ben ate it.”')+bub(184,4,'Ben: “Dev ate it.”')+bub(4,70,'Cal: “I didn’t eat it.”')+bub(184,70,'Dev: “Ben is lying.”')}</svg>`;
+
+// ---- Set 2 questions: correct answer is always o[0]; options are shuffled on screen ----
+const Q=[
+{t:'Number properties',q:'What is 99 × 7 + 7?',o:['700','693','707','714','763'],e:'99 lots of 7 plus 1 more lot of 7 is 100 lots of 7, which is 700. (693 is only 99 × 7 and forgets the extra 7.)'},
+{t:'Number properties',q:'Which number makes this true? 48 ÷ □ = 96 ÷ 8',o:['4','16','12','2','6'],e:'96 ÷ 8 = 12, so 48 ÷ □ must also be 12, and 48 ÷ 4 = 12. Another way: 48 is half of 96, so you divide by half of 8. (12 is the value of each side, not the missing number.)'},
+{t:'Factors and multiples',q:'Tia uses all 36 square tiles to make a solid rectangle, like the one shown. How many different rectangles can she make? (A 4 by 9 and a 9 by 4 count as the same.)',f:tilesFig,o:['5','9','4','6','8'],e:'Each rectangle is a pair of numbers that multiply to 36: 1 × 36, 2 × 18, 3 × 12, 4 × 9 and 6 × 6. That is 5 rectangles. (36 has 9 factors, but they pair up, and 6 pairs with itself.)'},
+{t:'Factors and multiples',q:'Bus A leaves the station every 6 minutes. Bus B leaves every 8 minutes. Both leave together at 7:00 am. When do they next leave together?',o:['7:24 am','7:14 am','7:48 am','7:12 am','8:00 am'],e:'Bus A leaves at 7:06, 7:12, 7:18, 7:24… Bus B leaves at 7:08, 7:16, 7:24… The first time they match is 24 minutes after 7:00, at 7:24. (7:48 multiplies 6 × 8, which is a time they meet, but not the first.)'},
+{t:'Factors and multiples',q:'Nina packs her eggs into boxes of 4 and has 1 egg left over. When she packs them into boxes of 5, she also has 1 left over. She has fewer than 30 eggs and more than 1. How many eggs does she have?',o:['21','25','17','11','29'],e:'One less than the number of eggs shares exactly into 4s and into 5s, so it is a multiple of 20. That makes the eggs 20 + 1 = 21. Check: 21 = 5 × 4 + 1 and 21 = 4 × 5 + 1. (25 has no egg left in boxes of 5.)'},
+{t:'Fractions',q:'In a class of 30, {1/2} of the children walk to school. Of the children who do not walk, {1/3} come by bus. The rest come by car. How many come by car?',o:['10','5','15','20','25'],e:'15 children walk, so 15 do not. {1/3} of those 15 is 5, who come by bus. That leaves 15 − 5 = 10 by car. Read carefully: the {1/3} is of the children who do not walk, not of the whole class. Taking {1/3} of 30 gives 5 by car, which is the trap.'},
+{t:'Fractions',q:'What fraction of the rectangle is shaded?',f:fgFig,o:['{1/2}','{7/12}','{5/12}','{2/3}','{3/4}'],e:'There are 12 equal squares. 5 are fully shaded and 2 are half shaded, and two halves make 1 whole square. So 6 of the 12 squares are shaded, which is {6/12} = {1/2}. ({7/12} counts the half squares as whole ones.)'},
+{t:'Fractions',q:'Lily spent {3/5} of her money and had $12 left. How much money did she start with?',o:['$30','$20','$18','$60','$15'],e:'If she spent {3/5}, then {2/5} is left, and {2/5} = $12. So {1/5} = $6, and the whole amount is 5 × $6 = $30. ($20 treats the $12 as the {3/5} she spent.)'},
+{t:'Ratio and money',q:'A necklace has 40 beads in the repeating pattern shown: 2 red, then 3 blue. How many more blue beads than red beads are there?',f:beadFig,o:['8','16','24','1','10'],e:'Each group of 5 beads has 2 red and 3 blue. 40 beads make 8 groups, so there are 16 red and 24 blue beads. 24 − 16 = 8 more blue. (16 and 24 are the counts themselves, not the difference.)'},
+{t:'Ratio and money',q:'Apples cost 45c each, or $2.40 for a bag of 6. How much do you save on 12 apples by buying bags instead of single apples?',o:['60c','30c','$1.20','$4.80','$5.40'],e:'12 single apples cost 12 × 45c = $5.40. Two bags cost 2 × $2.40 = $4.80. The saving is $5.40 − $4.80 = 60c. (30c is the saving on just one bag.)'},
+{t:'Equations by reasoning',q:'Both scales balance. All circles have the same mass, and all squares have the same mass. What is the mass of one square?',f:bal2Fig,o:['4 kg','3 kg','7 kg','5 kg','2 kg'],e:'Scale A has one more circle than scale B, and it is 3 kg heavier (10 − 7). So one circle is 3 kg. On scale B, a circle and a square make 7 kg, so the square is 7 − 3 = 4 kg. (3 kg is the circle, not the square.)'},
+{t:'Equations by reasoning',q:'In this number pyramid, each box is the sum of the two boxes below it. What is the missing number?',f:pyrFig,o:['7','14','9','6','8'],e:'Call the missing number ?. The middle boxes are 5 + ? and ? + 4. The top is their sum: 5 + ? + ? + 4 = 23, so 9 plus two lots of ? is 23. Two lots of ? = 14, so ? = 7. Check: middle boxes 12 and 11, and 12 + 11 = 23. (14 is two lots of the missing number.)'},
+{t:'Patterns',q:'Squares are edged with shaded border tiles, as shown. How many border tiles does a 10 by 10 square need?',f:borderFig,o:['36','40','32','64','100'],e:'Each side has 10 tiles, but the 4 corner tiles belong to two sides at once. So 4 × 10 − 4 = 36. The pattern agrees: 8, 12, 16 goes up by 4 each time, and a 10 by 10 square is 7 steps after the 3 by 3: 8 + 7 × 4 = 36. (40 counts each corner twice.)'},
+{t:'Patterns',q:'The shapes repeat in the order shown. How many squares are there in the first 30 shapes?',f:rowFig,o:['14','15','16','7','12'],e:'The pattern repeats every 4 shapes, and each group of 4 has 2 squares. 30 shapes are 7 full groups (28 shapes) plus 2 more. 7 groups give 14 squares. Shapes 29 and 30 are a triangle and a circle, so no more squares: 14. (15 or 16 assumes the extra shapes are squares.)'},
+{t:'Area and perimeter',q:'All corners of this staircase shape are right angles. What is its perimeter?',f:stairFig,o:['30 m','15 m','54 m','24 m','36 m'],e:'Slide the short step edges out to the edges of a rectangle. The edges that face up add up to the 9 m along the bottom, and the edges that face right add up to the 6 m on the left. So the perimeter is the same as a 9 m by 6 m rectangle: 9 + 6 + 9 + 6 = 30 m. (54 is the area of that rectangle; 15 is only half the way round.)'},
+{t:'Area and perimeter',q:'A garden is 10 m long and 6 m wide. A path 1 m wide runs around the inside edge, as shown. What is the area of the path?',f:pathFig,o:['28 m²','32 m²','24 m²','36 m²','60 m²'],e:'The whole garden is 10 × 6 = 60 m². The lawn in the middle is 2 m shorter each way (1 m off each side): 8 × 4 = 32 m². The path is 60 − 32 = 28 m². (32 m² is the lawn. It is also what you get by adding 10 + 10 + 6 + 6, which counts the 4 corner squares twice.)'},
+{t:'Counting',q:'You walk along the roads from A to B, only ever moving right or up. How many different routes are there?',f:routeFig,o:['10','6','5','12','8'],e:'Every route is 3 moves right and 2 moves up, in some order. Count by corner: write how many ways reach each corner. The bottom row and left column are all 1. Each other corner adds the one below and the one to its left: 1, 2, 3, 4 on the middle row, then 1, 3, 6, 10 on the top row. So 10 routes reach B.'},
+{t:'Logic',q:'One of these four children ate the cake. Only one of them is telling the truth. Who ate the cake?',f:bubFig,o:['Cal','Ann','Ben','Dev','You can’t tell'],e:'Try each child as the cake-eater and count the true sentences. If Ben ate it, Ann and Cal are both truthful: two true, so no. If Dev ate it, Ben and Cal are truthful: two, so no. If Ann ate it, Cal and Dev are truthful: two, so no. If Cal ate it, only Dev is truthful. Exactly one true, so Cal ate it.'},
+{t:'Logic',q:'At least one of Ava, Ben and Cara broke the window. Cara never does anything without Ava. Ben was at swimming all afternoon. Who must have broken the window?',o:['Ava','Cara','Ben','Both Ava and Cara','You can’t tell any of them'],e:'Ben was away, so it was Ava, Cara or both. If Cara did it, Ava was with her. So whichever way it happened, Ava took part. We cannot tell whether Cara was there too, so "Both" is more than the facts show.'},
+{t:'Logic',q:'On Fib Island, every person is either a Truther, who always tells the truth, or a Fibber, who always lies. Mo says, “Jo and I are the same kind.” Jo says, “Mo is a Fibber.” What are Mo and Jo?',o:['Mo is a Fibber, Jo is a Truther','Mo is a Truther, Jo is a Fibber','Both are Truthers','Both are Fibbers','You can’t tell'],e:'Suppose Mo is a Truther. Then Jo is the same kind, a Truther too. But then Jo’s words "Mo is a Fibber" would be true, which is impossible. So Mo is a Fibber, and Mo’s sentence is false: they are different kinds. That makes Jo a Truther, and Jo’s sentence "Mo is a Fibber" is indeed true.'}
+];
+
+const app=document.getElementById('app');
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+// Fortnite time: 3 minutes per right answer in a full 20-question round (20 × 3 = 60). Retrying missed questions earns no extra minutes.
+const PER=3,fmt=m=>m>=60?'1 hour':m+' minute'+(m===1?'':'s');
+const fresh=(list,earned)=>({order:list,i:0,picks:{},sh:Object.fromEntries(list.map(k=>[k,shuf([0,1,2,3,4])])),done:false,round:list.length===Q.length?'all':'missed',earned:earned||0});
+let S;
+
+function score(){return S.order.filter(k=>S.picks[k]===0).length}
+function mins(){return S.round==='all'?Math.min(60,score()*PER):(S.earned||0)}
+
+function show(){
+ if(S.done)return end();
+ const k=S.order[S.i],q=Q[k],p=S.picks[k],answered=p!==undefined;
+ const n=S.order.length,ans=Object.keys(S.picks).length;
+ app.innerHTML=`<div class="bar" aria-hidden="true"><i style="width:${ans/n*100}%"></i></div>
+ <div class="top"><span>Question ${S.i+1} of ${n}${S.round==='missed'?' (missed questions)':''}</span><span>Score ${score()} / ${ans} · <span class="mins">${S.round==='all'?'Fortnite time '+fmt(mins()):'Practice round'}</span></span></div>
+ <span class="chip">${q.t}</span>
+ <p class="q">${fr(q.q)}</p>
+ ${q.f?`<figure>${q.f}</figure>`:''}
+ <ul class="ops">${S.sh[k].map((oi,j)=>{let c='';if(answered){if(oi===0)c='right';else if(oi===p)c='wrong'}
+   return `<li><button data-o="${oi}" class="${c}" ${answered?'disabled':''}><b>${L[j]}</b><span>${fr(q.o[oi])}</span></button></li>`}).join('')}</ul>
+ ${answered?`<div class="fb ${p===0?'ok':'no'}" role="status"><strong>${p===0?(S.round==='all'?'Correct! +'+PER+' minutes of Fortnite time.':'Correct!'):'Not quite. The answer is '+fr(q.o[0])+'.'}</strong>${fr(q.e)}</div>`:''}
+ <div class="row">${answered?`<button class="btn" id="next">${S.i+1<n?'Next question':'See my score'}</button>`:''}${S.i>0?'<button class="btn alt" id="back">Back</button>':''}</div>`;
+ save();
+ if(answered)document.getElementById('next')?.focus({preventScroll:true});
+}
+
+function end(){
+ const n=S.order.length,s=score(),miss=S.order.filter(k=>S.picks[k]!==0);
+ const tops=[...new Set(S.order.map(k=>Q[k].t))].map(t=>{const ks=S.order.filter(k=>Q[k].t===t);return{t,c:ks.filter(k=>S.picks[k]===0).length,n:ks.length}});
+ const msg=s===n?'Perfect score!':s>=n*0.8?'Great work.':s>=n*0.5?'Good effort. Have another go at the ones you missed.':'Keep practising. The explanations show the method for each one.';
+ const m=mins();
+ app.innerHTML=`<p class="big">${s} / ${n}</p><p class="q">${msg}</p>
+ <div class="reward" role="status">${S.round==='all'?`<strong>${m?'You earned '+fmt(m)+' of Fortnite time':'No Fortnite time this round'}</strong><p>${PER} minutes for each right answer, up to 1 hour for all 20.</p>`:`<strong>Fortnite time: ${fmt(m)}</strong><p>That is from your full round. Retrying missed questions is for practice and earns no extra minutes.</p>`}</div>
+ <h2>By topic</h2><div class="tops">${tops.map(x=>`<div class="tp"><span>${x.t}</span><span class="t"><i style="width:${x.c/x.n*100}%"></i></span><span>${x.c}/${x.n}</span></div>`).join('')}</div>
+ ${miss.length?`<h2>Missed</h2><ol class="miss">${miss.map(k=>`<li>${fr(Q[k].q)} <span class="small">Answer: ${fr(Q[k].o[0])}</span></li>`).join('')}</ol>`:''}
+ <div class="row">${miss.length?'<button class="btn" id="rm">Retry missed questions</button>':''}<button class="btn ${miss.length?'alt':''}" id="ra">Start again</button></div>`;
+ save();
+}
+
+app.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.o!==undefined&&!S.done){const k=S.order[S.i];if(S.picks[k]===undefined){S.picks[k]=+b.dataset.o;show()}return}
+ if(b.id==='next'){if(S.i+1<S.order.length)S.i++;else S.done=true;show();scrollTo({top:0})}
+ else if(b.id==='back'){S.i--;show()}
+ else if(b.id==='rm'){S=fresh(S.order.filter(k=>S.picks[k]!==0),mins());show();scrollTo({top:0})}
+ else if(b.id==='ra'){S=fresh(Q.map((_,i)=>i));show();scrollTo({top:0})}
+});
+
+addEventListener('keydown',e=>{
+ if(S.done||e.metaKey||e.ctrlKey||e.altKey)return;
+ const k=S.order[S.i];const key=e.key.toUpperCase();
+ let j=L.indexOf(key);if(j<0&&/^[1-5]$/.test(key))j=+key-1;
+ if(j>=0&&S.picks[k]===undefined){S.picks[k]=S.sh[k][j];show()}
+});
+
+function save(){}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>S);
+const start=d=>{S=d&&Array.isArray(d.order)&&d.order.length?d:fresh(Q.map((_,i)=>i));show()};
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+}
+</script>
+</body>
+</html>

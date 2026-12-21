@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prealgebra practice quiz, Set 1</title>
+<meta name="claude:search" content="An interactive maths practice quiz of 20 multiple-choice questions in the style of the NSW Opportunity Class test. Each question shows instant feedback with a worked explanation, and the end screen gives a score, a topic breakdown and options to retry all or only the missed questions. Each right answer in a full round earns 3 minutes of reward time, up to one hour. Topics include number properties, factors, fractions, ratio, balance-scale equations, patterns, area, perimeter and counting, with diagrams.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+.nav{color:var(--sunink);font-weight:700;font-size:15px}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181d,#f1f2f4);--mute:light-dark(#5a5f6a,#a5abb6);
+--sun:light-dark(#ffd23f,#3a3110);--sunink:light-dark(#16181d,#ffe27a);
+--blue:light-dark(#2448e0,#7d97ff);--card:light-dark(#f4f5f8,#1c1f24);--line:light-dark(#d9dce3,#343943);
+--ok:light-dark(#0f7a3a,#5fd38d);--okbg:light-dark(#e3f6ea,#14301f);--no:light-dark(#c0262d,#ff7b7f);--nobg:light-dark(#fde6e6,#3a1618);
+--shade:light-dark(#9fb2ff,#3b52b8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--sun);color:var(--sunink)}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding-top:18px;padding-bottom:18px}
+h1{font:600 clamp(26px,5vw,38px)/1.05 Fredoka,Nunito,sans-serif;margin:0}
+.meta{font-weight:700;font-size:15px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:18px 0 6px}
+.bar i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.top{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute);font-weight:700}
+.chip{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;color:var(--blue);margin:18px 0 6px}
+.q{font-size:clamp(19px,2.6vw,22px);font-weight:700;line-height:1.4;margin:6px 0 14px}
+figure{margin:0 0 16px;background:var(--card);border-radius:14px;padding:14px;display:flex;justify-content:center}
+figure svg{width:100%;max-width:420px;height:auto;color:var(--ink)}
+svg text{fill:currentColor;font:700 15px Nunito,sans-serif}
+.ln{stroke:currentColor;stroke-width:2.5;fill:none}
+.sh{fill:var(--shade)}
+.ops{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.ops button{width:100%;min-height:52px;display:flex;align-items:center;gap:14px;text-align:start;font:inherit;font-size:18px;font-weight:600;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:8px 14px;cursor:pointer}
+.ops button:hover:not(:disabled){border-color:var(--blue)}
+.ops button:focus-visible,.btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ops b{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--card);font-size:15px}
+.ops button:disabled{cursor:default}
+.ops .right{border-color:var(--ok);background:var(--okbg)}.ops .right b{background:var(--ok);color:var(--bg)}
+.ops .wrong{border-color:var(--no);background:var(--nobg)}.ops .wrong b{background:var(--no);color:var(--bg)}
+.fb{margin:16px 0 0;padding:14px 16px;border-radius:12px;background:var(--card);border-inline-start:5px solid var(--blue)}
+.fb strong{display:block;font-size:18px;margin-bottom:4px}
+.fb.ok strong{color:var(--ok)}.fb.no strong{color:var(--no)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 40px}
+.btn{min-height:48px;font:700 17px Nunito,sans-serif;border-radius:12px;padding:10px 20px;cursor:pointer;border:2px solid var(--blue);background:var(--blue);color:var(--bg)}
+.btn.alt{background:transparent;color:var(--blue)}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-size:.82em;margin:0 2px}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 3px}
+.big{font:600 clamp(52px,12vw,84px)/1 Fredoka,Nunito,sans-serif;margin:26px 0 4px}
+.tops{display:grid;gap:8px;margin:18px 0}
+.tp{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.tp .t{height:14px;background:var(--line);border-radius:7px;overflow:hidden}.tp .t i{display:block;height:100%;background:var(--blue)}
+.tp span:last-child{text-align:end;color:var(--mute)}
+h2{font:600 24px/1.1 Fredoka,Nunito,sans-serif;margin:28px 0 8px}
+.miss{margin:0;padding-inline-start:20px}.miss li{margin:6px 0}
+.small{font-size:14px;color:var(--mute)}
+.reward{background:var(--sun);color:var(--sunink);border-radius:16px;padding:18px 20px;margin:18px 0}
+.reward strong{display:block;font:600 clamp(30px,7vw,44px)/1.1 Fredoka,Nunito,sans-serif}
+.reward p{margin:6px 0 0;font-weight:600}
+.mins{color:var(--blue)}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+@media(max-width:520px){.tp{grid-template-columns:minmax(0,8em) minmax(0,1fr) 2.6em}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>Prealgebra practice · Set 1</h1><div class="meta">OC-style maths reasoning · 20 questions · <a class="nav" href="./">All quizzes</a></div></div></header>
+<main class="wrap" id="app"><p>Loading the quiz…</p></main>
+<script>
+{
+const L='ABCDE';
+const fr=s=>s.replace(/\{(\d+)\/(\d+)\}/g,'<span class="fr" aria-label="$1 over $2"><span>$1</span><span>$2</span></span>');
+
+// figure helpers
+const fracFig=`<svg viewBox="0 0 220 220" role="img" aria-label="A square split into four quarters. The top-left quarter is fully shaded. The top-right quarter is cut by a diagonal and its upper triangle is shaded."><rect x="10" y="10" width="100" height="100" class="sh"/><polygon points="110,10 210,10 210,110" class="sh"/><rect x="10" y="10" width="200" height="200" class="ln"/><line x1="110" y1="10" x2="110" y2="210" class="ln"/><line x1="10" y1="110" x2="210" y2="110" class="ln"/><line x1="110" y1="10" x2="210" y2="110" class="ln"/></svg>`;
+
+const cube=x=>`<rect x="${x}" y="84" width="26" height="26" rx="3" class="sh"/><rect x="${x}" y="84" width="26" height="26" rx="3" class="ln"/>`;
+const balFig=`<svg viewBox="0 0 360 195" role="img" aria-label="A level balance. Left side: three cubes and a 2 kilogram weight. Right side: one cube and a 10 kilogram weight."><polygon points="164,190 196,190 180,118" class="ln"/><rect x="30" y="112" width="300" height="6" rx="3" fill="currentColor"/>${cube(40)+cube(70)+cube(100)}<polygon points="128,112 172,112 164,80 136,80" class="ln"/><text x="150" y="102" text-anchor="middle">2 kg</text>${cube(200)}<polygon points="240,112 304,112 296,76 248,76" class="ln"/><text x="272" y="100" text-anchor="middle">10 kg</text><text x="95" y="150" text-anchor="middle">left</text><text x="265" y="150" text-anchor="middle">right</text></svg>`;
+
+const tri=(x,y)=>`<polygon points="${x},${y+24} ${x+28},${y+24} ${x+14},${y}" class="sh"/><polygon points="${x},${y+24} ${x+28},${y+24} ${x+14},${y}" class="ln"/>`;
+const cir=(x,y)=>`<circle cx="${x+13}" cy="${y+12}" r="12" class="sh"/><circle cx="${x+13}" cy="${y+12}" r="12" class="ln"/>`;
+const sq=(x,y)=>`<rect x="${x}" y="${y}" width="24" height="24" class="sh"/><rect x="${x}" y="${y}" width="24" height="24" class="ln"/>`;
+const shapeFig=`<svg viewBox="0 0 300 120" role="img" aria-label="Scale A: two triangles balance three circles. Scale B: one circle balances two squares."><text x="0" y="30">A</text>${tri(30,10)+tri(64,10)}<text x="118" y="31" text-anchor="middle">balances</text>${cir(160,10)+cir(192,10)+cir(224,10)}<text x="0" y="90">B</text>${cir(30,70)}<text x="118" y="91" text-anchor="middle">balances</text>${sq(160,70)+sq(192,70)}</svg>`;
+
+const matchFig=(()=>{let s='',x=14,y=20,u=40;const seg=(x1,y1,x2,y2)=>{const h=x1===x2?[x1,y1+4]:[x1+4,y1];s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="ln" stroke-linecap="round"/><circle cx="${h[0]}" cy="${h[1]}" r="3.5" fill="var(--no)"/>`};
+ const counts=[4,7,10];
+ [1,2,3].forEach((n,k)=>{for(let i=0;i<n;i++){seg(x+i*u+3,y,x+(i+1)*u-3,y);seg(x+i*u+3,y+u,x+(i+1)*u-3,y+u)}for(let i=0;i<=n;i++)seg(x+i*u,y+3,x+i*u,y+u-3);s+=`<text x="${x+n*u/2}" y="${y+u+28}" text-anchor="middle">${counts[k]} matches</text>`;x+=n*u+36});
+ return `<svg viewBox="0 0 ${x-22} 100" role="img" aria-label="Matchstick squares in a row: 1 square uses 4 matches, 2 squares use 7 matches, 3 squares use 10 matches.">${s}</svg>`})();
+
+const lFig=`<svg viewBox="0 0 290 200" role="img" aria-label="An L-shaped figure: an 8 by 6 rectangle with a corner cut from the top right. Marked sides: top edge 5 centimetres, the step down 2 centimetres, bottom 8 centimetres, left side 6 centimetres. All corners are right angles."><polygon points="50,20 175,20 175,70 250,70 250,170 50,170" class="sh" opacity=".45"/><polygon points="50,20 175,20 175,70 250,70 250,170 50,170" class="ln"/><text x="112" y="14" text-anchor="middle">5 cm</text><text x="182" y="50">2 cm</text><text x="150" y="192" text-anchor="middle">8 cm</text><text x="42" y="100" text-anchor="end">6 cm</text></svg>`;
+
+const gridFig=(()=>{let s='';for(let i=0;i<=8;i++)s+=`<line x1="${10+i*30}" y1="10" x2="${10+i*30}" y2="160" stroke="var(--line)" stroke-width="1.5"/>`;for(let j=0;j<=5;j++)s+=`<line x1="10" y1="${10+j*30}" x2="250" y2="${10+j*30}" stroke="var(--line)" stroke-width="1.5"/>`;
+ return `<svg viewBox="0 0 260 170" role="img" aria-label="A triangle drawn on a square grid. Its base runs along a grid line and is 6 squares long. Its top point is 4 squares above the base.">${s}<polygon points="40,160 220,160 100,40" class="sh" opacity=".75"/><polygon points="40,160 220,160 100,40" class="ln"/></svg>`})();
+
+// questions: correct answer is always o[0]; options are shuffled on screen
+const Q=[
+{t:'Number properties',q:'Which of these is equal to 4 × 9 + 4 × 7?',o:['4 × 16','8 × 16','4 × 63','36 × 7','4 + 16'],e:'4 lots of 9 plus 4 lots of 7 is 4 lots of (9 + 7), which is 4 × 16 = 64. Check: 36 + 28 = 64.'},
+{t:'Number properties',q:'Mia works out 25 × 36 in her head by thinking of 36 as 4 × 9. What is 25 × 36?',o:['900','360','800','961','225'],e:'25 × 4 = 100, and 100 × 9 = 900. Splitting 36 into 4 × 9 turns a hard multiplication into an easy one.'},
+{t:'Factors and multiples',q:'Which number has exactly three factors?',o:['9','6','10','12','15'],e:'The factors of 9 are 1, 3 and 9. The others have more: 6 has 1, 2, 3, 6; 10 has 1, 2, 5, 10; 15 has 1, 3, 5, 15; and 12 has six factors.'},
+{t:'Factors and multiples',q:'One light flashes every 4 seconds. Another flashes every 6 seconds. They flash together right now. How many seconds until they next flash together?',o:['12 seconds','10 seconds','24 seconds','18 seconds','2 seconds'],e:'The first light flashes at 4, 8, 12, 16… seconds. The second flashes at 6, 12, 18… seconds. The first time they match is 12 seconds. Adding the gaps (10) or multiplying them (24) does not find the first match.'},
+{t:'Factors and multiples',q:'A bag of marbles can be shared equally among 3 children, or equally among 5 children, with none left over. There are between 40 and 50 marbles. How many are there?',o:['45','42','44','48','49'],e:'The number must be a multiple of both 3 and 5, so a multiple of 15: 15, 30, 45, 60… Only 45 is between 40 and 50. 42 and 48 share among 3 but not among 5.'},
+{t:'Fractions',q:'Sam has 24 stickers. He gives {1/3} of them to his sister and {1/4} of them to his friend. How many stickers does Sam keep?',o:['10','12','14','6','16'],e:'{1/3} of 24 is 8 and {1/4} of 24 is 6. He gives away 8 + 6 = 14, so he keeps 24 − 14 = 10. (12 comes from taking a quarter of what was left, but both fractions are of the original 24.)'},
+{t:'Fractions',q:'What fraction of the large square is shaded?',f:fracFig,o:['{3/8}','{1/3}','{3/4}','{1/2}','{2/5}'],e:'The square is split into 4 quarters. One quarter is fully shaded. Half of another quarter is shaded, and half of a quarter is {1/8} of the whole square. {1/4} + {1/8} = {2/8} + {1/8} = {3/8}.'},
+{t:'Fractions',q:'Which fraction is closest to {1/2}?',o:['{4/7}','{5/12}','{3/8}','{2/5}','{7/10}'],e:'Work out how far each one is from {1/2}. {4/7} = {8/14}, which is {1/14} away. {5/12} is {1/12} away, {2/5} is {1/10} away, {3/8} is {1/8} away and {7/10} is {1/5} away. {1/14} is the smallest gap.'},
+{t:'Ratio and money',q:'In a class, the ratio of boys to girls is 3 : 4. There are 12 girls. How many children are in the class?',o:['21','16','28','9','19'],e:'The girls are 4 parts, and 4 parts = 12, so 1 part = 3. The boys are 3 parts = 9. The class has 9 + 12 = 21 children. (9 is only the boys.)'},
+{t:'Ratio and money',q:'Pens cost $1.35 each. What is the greatest number of pens you can buy with $10?',o:['7','8','6','9','5'],e:'7 pens cost 7 × $1.35 = $9.45, which is less than $10. 8 pens would cost $10.80, which is too much. So 7 is the most.'},
+{t:'Equations by reasoning',q:'The scales balance. All the cubes have the same mass. What is the mass of one cube?',f:balFig,o:['4 kg','2 kg','3 kg','5 kg','8 kg'],e:'Take one cube off each side and the scales still balance: 2 cubes + 2 kg = 10 kg. Take 2 kg off each side: 2 cubes = 8 kg. So one cube is 4 kg. Check: left 3 × 4 + 2 = 14 kg, right 4 + 10 = 14 kg.'},
+{t:'Equations by reasoning',q:'On scale A, 2 triangles balance 3 circles. On scale B, 1 circle balances 2 squares. How many squares would balance 4 triangles?',f:shapeFig,o:['12','6','8','24','10'],e:'4 triangles is double 2 triangles, so they balance double 3 circles, which is 6 circles. Each circle is worth 2 squares, so 6 circles balance 12 squares.'},
+{t:'Equations by reasoning',q:'Ella thinks of a number. She multiplies it by 3, then subtracts 7. Her answer is 20. What number did she think of?',o:['9','27','13','81','6'],e:'Undo each step in reverse order. Before subtracting 7 the number was 20 + 7 = 27. Before multiplying by 3 it was 27 ÷ 3 = 9. Check: 9 × 3 − 7 = 20.'},
+{t:'Patterns',q:'Matchsticks make squares in a row, as shown. How many matchsticks are needed for a row of 10 squares?',f:matchFig,o:['31','40','30','34','28'],e:'The first square needs 4 matches. Each extra square needs only 3 more, because it shares a side with the square before it. For 10 squares: 4 + 9 × 3 = 31. (40 counts 4 matches for every square and forgets the shared sides.)'},
+{t:'Patterns',q:'What is the next number in this pattern? 2, 5, 11, 23, 47, …',o:['95','71','94','96','69'],e:'Each number is double the one before, plus 1: 23 × 2 + 1 = 47, so the next is 47 × 2 + 1 = 95. Another way to see it: the gaps are 3, 6, 12, 24, so the next gap is 48, and 47 + 48 = 95. (71 adds 24 again instead of doubling the gap.)'},
+{t:'Area and perimeter',q:'All the corners of this shape are right angles. What is its perimeter?',f:lFig,o:['28 cm','42 cm','24 cm','21 cm','30 cm'],e:'Two sides are not marked. The short top-right edge is 8 − 5 = 3 cm, and the right side is 6 − 2 = 4 cm. Perimeter = 5 + 2 + 3 + 4 + 8 + 6 = 28 cm, the same as the full 8 by 6 rectangle. (21 adds only the marked sides; 42 is the area in cm².)'},
+{t:'Area and perimeter',q:'A rectangle has a perimeter of 20 cm. Its length is 4 times its width. What is its area?',o:['16 cm²','20 cm²','25 cm²','24 cm²','40 cm²'],e:'Half the perimeter, 10 cm, is one length plus one width. The length is 4 widths, so that is 5 widths = 10 cm. The width is 2 cm and the length is 8 cm, so the area is 8 × 2 = 16 cm².'},
+{t:'Area and perimeter',q:'Each small square on the grid has an area of 1 cm². What is the area of the triangle?',f:gridFig,o:['12 cm²','24 cm²','10 cm²','14 cm²','6 cm²'],e:'Draw a rectangle around the triangle: it is 6 squares long and 4 squares tall, which is 24 squares. The triangle fills exactly half of that rectangle, so its area is 12 cm².'},
+{t:'Counting',q:'How many different two-digit numbers can you make from the digits 1, 4 and 7 if no digit is used twice in the same number?',o:['6','9','3','5','8'],e:'There are 3 choices for the tens digit, then 2 left for the ones digit: 3 × 2 = 6. They are 14, 17, 41, 47, 71 and 74. (9 allows repeats like 11.)'},
+{t:'Counting',q:'Five friends meet, and each friend shakes hands once with every other friend. How many handshakes are there?',o:['10','20','25','15','5'],e:'The first friend shakes 4 hands. The next shakes 3 new hands, then 2, then 1: 4 + 3 + 2 + 1 = 10. (20 counts every handshake twice, once for each person in it.)'}
+];
+
+const app=document.getElementById('app');
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+// Fortnite time: 3 minutes per right answer in a full 20-question round (20 × 3 = 60). Retrying missed questions earns no extra minutes.
+const PER=3,fmt=m=>m>=60?'1 hour':m+' minute'+(m===1?'':'s');
+const fresh=(list,earned)=>({order:list,i:0,picks:{},sh:Object.fromEntries(list.map(k=>[k,shuf([0,1,2,3,4])])),done:false,round:list.length===Q.length?'all':'missed',earned:earned||0});
+let S;
+
+function score(){return S.order.filter(k=>S.picks[k]===0).length}
+function mins(){return S.round==='all'?Math.min(60,score()*PER):(S.earned||0)}
+
+function show(){
+ if(S.done)return end();
+ const k=S.order[S.i],q=Q[k],p=S.picks[k],answered=p!==undefined;
+ const n=S.order.length,ans=Object.keys(S.picks).length;
+ app.innerHTML=`<div class="bar" aria-hidden="true"><i style="width:${ans/n*100}%"></i></div>
+ <div class="top"><span>Question ${S.i+1} of ${n}${S.round==='missed'?' (missed questions)':''}</span><span>Score ${score()} / ${ans} · <span class="mins">${S.round==='all'?'Fortnite time '+fmt(mins()):'Practice round'}</span></span></div>
+ <span class="chip">${q.t}</span>
+ <p class="q">${fr(q.q)}</p>
+ ${q.f?`<figure>${q.f}</figure>`:''}
+ <ul class="ops">${S.sh[k].map((oi,j)=>{let c='';if(answered){if(oi===0)c='right';else if(oi===p)c='wrong'}
+   return `<li><button data-o="${oi}" class="${c}" ${answered?'disabled':''}><b>${L[j]}</b><span>${fr(q.o[oi])}</span></button></li>`}).join('')}</ul>
+ ${answered?`<div class="fb ${p===0?'ok':'no'}" role="status"><strong>${p===0?(S.round==='all'?'Correct! +'+PER+' minutes of Fortnite time.':'Correct!'):'Not quite. The answer is '+fr(q.o[0])+'.'}</strong>${fr(q.e)}</div>`:''}
+ <div class="row">${answered?`<button class="btn" id="next">${S.i+1<n?'Next question':'See my score'}</button>`:''}${S.i>0?'<button class="btn alt" id="back">Back</button>':''}</div>`;
+ save();
+ if(answered)document.getElementById('next')?.focus({preventScroll:true});
+}
+
+function end(){
+ const n=S.order.length,s=score(),miss=S.order.filter(k=>S.picks[k]!==0);
+ const tops=[...new Set(S.order.map(k=>Q[k].t))].map(t=>{const ks=S.order.filter(k=>Q[k].t===t);return{t,c:ks.filter(k=>S.picks[k]===0).length,n:ks.length}});
+ const msg=s===n?'Perfect score!':s>=n*0.8?'Great work.':s>=n*0.5?'Good effort. Have another go at the ones you missed.':'Keep practising. The explanations show the method for each one.';
+ const m=mins();
+ app.innerHTML=`<p class="big">${s} / ${n}</p><p class="q">${msg}</p>
+ <div class="reward" role="status">${S.round==='all'?`<strong>${m?'You earned '+fmt(m)+' of Fortnite time':'No Fortnite time this round'}</strong><p>${PER} minutes for each right answer, up to 1 hour for all 20.</p>`:`<strong>Fortnite time: ${fmt(m)}</strong><p>That is from your full round. Retrying missed questions is for practice and earns no extra minutes.</p>`}</div>
+ <h2>By topic</h2><div class="tops">${tops.map(x=>`<div class="tp"><span>${x.t}</span><span class="t"><i style="width:${x.c/x.n*100}%"></i></span><span>${x.c}/${x.n}</span></div>`).join('')}</div>
+ ${miss.length?`<h2>Missed</h2><ol class="miss">${miss.map(k=>`<li>${fr(Q[k].q)} <span class="small">Answer: ${fr(Q[k].o[0])}</span></li>`).join('')}</ol>`:''}
+ <div class="row">${miss.length?'<button class="btn" id="rm">Retry missed questions</button>':''}<button class="btn ${miss.length?'alt':''}" id="ra">Start again</button></div>`;
+ save();
+}
+
+app.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.o!==undefined&&!S.done){const k=S.order[S.i];if(S.picks[k]===undefined){S.picks[k]=+b.dataset.o;show()}return}
+ if(b.id==='next'){if(S.i+1<S.order.length)S.i++;else S.done=true;show();scrollTo({top:0})}
+ else if(b.id==='back'){S.i--;show()}
+ else if(b.id==='rm'){S=fresh(S.order.filter(k=>S.picks[k]!==0),mins());show();scrollTo({top:0})}
+ else if(b.id==='ra'){S=fresh(Q.map((_,i)=>i));show();scrollTo({top:0})}
+});
+
+addEventListener('keydown',e=>{
+ if(S.done||e.metaKey||e.ctrlKey||e.altKey)return;
+ const k=S.order[S.i];const key=e.key.toUpperCase();
+ let j=L.indexOf(key);if(j<0&&/^[1-5]$/.test(key))j=+key-1;
+ if(j>=0&&S.picks[k]===undefined){S.picks[k]=S.sh[k][j];show()}
+});
+
+function save(){}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>S);
+const start=d=>{S=d&&Array.isArray(d.order)&&d.order.length?d:fresh(Q.map((_,i)=>i));show()};
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+}
+</script>
+</body>
+</html>
