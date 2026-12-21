@@ -29,6 +29,16 @@ h1{font:600 clamp(26px,5vw,38px)/1.05 Fredoka,Nunito,sans-serif;margin:0}
 .chip{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;color:var(--blue);margin:18px 0 6px}
 .q{font-size:clamp(19px,2.6vw,22px);font-weight:700;line-height:1.4;margin:6px 0 14px}
 figure{margin:0 0 16px;background:var(--card);border-radius:14px;padding:14px;display:flex;justify-content:center}
+.after{margin:16px 0 0;padding:14px 16px;border-radius:12px;background:var(--card)}
+.after p{margin:0 0 10px}.after p strong{margin-right:6px}
+.routes{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-bottom:12px}
+.rt{margin:0;padding:6px;background:var(--bg);border:2px solid var(--line);border-radius:10px;display:block;transition:opacity .3s}
+.rt svg{width:100%;height:auto;display:block}
+.rt figcaption{text-align:center;font-weight:700;font-size:15px;letter-spacing:1px}.rt figcaption b{color:var(--blue);margin-right:4px}
+.gl{stroke:var(--line);stroke-width:2;fill:none}
+.path{fill:none;stroke:#e0453a;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:150;stroke-dashoffset:0;transition:stroke-dashoffset 1.3s linear}
+.rt.dim{opacity:.3}.rt.on{border-color:var(--blue)}
+@media(prefers-reduced-motion:reduce){.path{transition:none}.rt{transition:none}}
 figure .pics{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}
 figure img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:6px}
 figure svg{width:100%;max-width:420px;height:auto;color:var(--ink)}
@@ -110,6 +120,14 @@ const viewImg='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOgAAAC0CAAAAAC7jj8
 const optsImg='data:image/png;base64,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';
 const planFig=`<div class="pics"><img src="${viewImg}" width="232" height="180" alt="A 3D view, from above, of one level of a building with open tops showing the rooms and walls."><img src="${optsImg}" width="366" height="284" alt="Four floor plans labelled A, B, C and D, each showing a different arrangement of rooms."></div>`;
 
+
+// every route from A to B on the 3 by 2 grid: 3 moves right (R) and 2 up (U)
+const ROUTES=(()=>{const out=[];const go=(p,r,u)=>{if(r===3&&u===2){out.push(p);return}if(r<3)go(p+'R',r+1,u);if(u<2)go(p+'U',r,u+1)};go('',0,0);return out})();
+const routePts=p=>{let x=0,y=0;const pts=[[0,0]];for(const c of p){c==='R'?x++:y++;pts.push([x,y])}return pts};
+const routesAfter=()=>`<div class="after"><p><strong>All ${ROUTES.length} routes</strong> Every route has 3 moves right and 2 moves up. Here they all are.</p>
+<div class="routes">${ROUTES.map((p,i)=>{const pts=routePts(p).map(([x,y])=>`${10+x*30},${70-y*30}`).join(' ');
+ return `<figure class="rt" id="rt${i}"><svg viewBox="0 0 110 80" aria-hidden="true">${grid(3,2,30,10,10).replace(/class="ln"/g,'class="gl"')}<polyline points="${pts}" class="path"/><circle cx="10" cy="70" r="4" fill="var(--blue)"/><circle cx="100" cy="10" r="4" fill="var(--blue)"/></svg><figcaption><b>${i+1}</b> ${[...p].map(c=>c==='R'?'→':'↑').join('')}</figcaption></figure>`}).join('')}</div>
+<button class="btn alt" id="trace">Trace them one by one</button></div>`;
 // ---- Set 2 questions: correct answer is always o[0]; options are shuffled on screen ----
 const Q=[
 {t:'Number properties',q:'What is 99 × 7 + 7?',o:['700','693','707','714','763'],e:'99 lots of 7 plus 1 more lot of 7 is 100 lots of 7, which is 700. (693 is only 99 × 7 and forgets the extra 7.)'},
@@ -131,7 +149,7 @@ const Q=[
 {t:'Logic',q:'On Fib Island, every person is either a Truther, who always tells the truth, or a Fibber, who always lies. Mo says, “Jo and I are the same kind.” Jo says, “Mo is a Fibber.” What are Mo and Jo?',o:['Mo is a Fibber, Jo is a Truther','Mo is a Truther, Jo is a Fibber','Both are Truthers','Both are Fibbers','You can’t tell'],e:'Suppose Mo is a Truther. Then Jo is the same kind, a Truther too. But then Jo’s words "Mo is a Fibber" would be true, which is impossible. So Mo is a Fibber, and Mo’s sentence is false: they are different kinds. That makes Jo a Truther, and Jo’s sentence "Mo is a Fibber" is indeed true.'},
 {t:'Area and perimeter',q:'All corners of this staircase shape are right angles. What is its perimeter?',f:stairFig,o:['30 m','15 m','54 m','24 m','36 m'],e:'Slide the short step edges out to the edges of a rectangle. The edges that face up add up to the 9 m along the bottom, and the edges that face right add up to the 6 m on the left. So the perimeter is the same as a 9 m by 6 m rectangle: 9 + 6 + 9 + 6 = 30 m. (54 is the area of that rectangle; 15 is only half the way round.)'},
 {t:'Area and perimeter',q:'A garden is 10 m long and 6 m wide. A path 1 m wide runs around the inside edge, as shown. What is the area of the path?',f:pathFig,o:['28 m²','32 m²','24 m²','36 m²','60 m²'],e:'The whole garden is 10 × 6 = 60 m². The lawn in the middle is 2 m shorter each way (1 m off each side): 8 × 4 = 32 m². The path is 60 − 32 = 28 m². (32 m² is the lawn. It is also what you get by adding 10 + 10 + 6 + 6, which counts the 4 corner squares twice.)'},
-{t:'Counting',q:'You walk along the roads from A to B, only ever moving right or up. How many different routes are there?',f:routeFig,o:['10','6','5','12','8'],e:'Every route is 3 moves right and 2 moves up, in some order. Count by corner: write how many ways reach each corner. The bottom row and left column are all 1. Each other corner adds the one below and the one to its left: 1, 2, 3, 4 on the middle row, then 1, 3, 6, 10 on the top row. So 10 routes reach B.'}
+{t:'Counting',q:'You walk along the roads from A to B, only ever moving right or up. How many different routes are there?',f:routeFig,after:routesAfter,o:['10','6','5','12','8'],e:'Every route is 3 moves right and 2 moves up, in some order. Count by corner: write how many ways reach each corner. The bottom row and left column are all 1. Each other corner adds the one below and the one to its left: 1, 2, 3, 4 on the middle row, then 1, 3, 6, 10 on the top row. So 10 routes reach B.'}
 ];
 
 const app=document.getElementById('app');
@@ -155,7 +173,7 @@ function show(){
  ${q.f?`<figure>${q.f}</figure>`:''}
  <ul class="ops">${S.sh[k].map((oi,j)=>{let c='';if(answered){if(oi===0)c='right';else if(oi===p)c='wrong'}
    return `<li><button data-o="${oi}" class="${c}" ${answered?'disabled':''}><b>${L[j]}</b><span>${fr(q.o[oi])}</span></button></li>`}).join('')}</ul>
- ${answered?`<div class="fb ${p===0?'ok':'no'}" role="status"><strong>${p===0?(S.round==='all'?'Correct! +'+PER+' minutes of Fortnite time.':'Correct!'):'Not quite. The answer is '+fr(q.o[0])+'.'}</strong>${fr(q.e)}</div>`:''}
+ ${answered?`<div class="fb ${p===0?'ok':'no'}" role="status"><strong>${p===0?(S.round==='all'?'Correct! +'+PER+' minutes of Fortnite time.':'Correct!'):'Not quite. The answer is '+fr(q.o[0])+'.'}</strong>${fr(q.e)}</div>${q.after?q.after():''}`:''}
  <div class="row">${answered?`<button class="btn" id="next">${S.i+1<n?'Next question':'See my score'}</button>`:''}${S.i>0?'<button class="btn alt" id="back">Back</button>':''}</div>`;
  save();
  if(answered)document.getElementById('next')?.focus({preventScroll:true});
@@ -179,6 +197,7 @@ app.addEventListener('click',e=>{
  if(b.dataset.o!==undefined&&!S.done){const k=S.order[S.i];if(S.picks[k]===undefined){S.picks[k]=+b.dataset.o;show()}return}
  if(b.id==='next'){if(S.i+1<S.order.length)S.i++;else S.done=true;show();scrollTo({top:0})}
  else if(b.id==='back'){S.i--;show()}
+ else if(b.id==='trace')trace();
  else if(b.id==='rm'){S=fresh(S.order.filter(k=>S.picks[k]!==0),mins());show();scrollTo({top:0})}
  else if(b.id==='ra'){S=fresh(Q.map((_,i)=>i));show();scrollTo({top:0})}
 });
@@ -190,6 +209,17 @@ addEventListener('keydown',e=>{
  if(j>=0&&j<S.sh[k].length&&S.picks[k]===undefined){S.picks[k]=S.sh[k][j];show()}
 });
 
+let tt=null;
+function trace(){
+ const cards=[...app.querySelectorAll('.rt')];if(!cards.length)return;
+ clearTimeout(tt);cards.forEach(c=>c.classList.add('dim'));let i=0;
+ const step=()=>{if(!document.body.contains(cards[0]))return;cards.forEach(c=>c.classList.remove('on'));
+  if(i>=cards.length){cards.forEach(c=>c.classList.remove('dim'));return}
+  const c=cards[i];c.classList.remove('dim');c.classList.add('on');
+  const p=c.querySelector('.path');p.style.transition='none';p.style.strokeDashoffset='150';p.getBoundingClientRect();p.style.transition='';p.style.strokeDashoffset='0';
+  c.scrollIntoView?.({block:'nearest',behavior:'smooth'});i++;tt=setTimeout(step,1700)};
+ step();
+}
 function save(){}
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>S);
